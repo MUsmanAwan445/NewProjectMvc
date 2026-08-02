@@ -10,11 +10,9 @@
 }
 
 <style>
-    /* Professional Color Scheme & Font */
     body {
         background-color: #f4f7f6;
     }
-    
     .form-card {
         border-radius: 12px;
         border: none;
@@ -22,8 +20,6 @@
         background-color: #ffffff;
         overflow: hidden;
     }
-
-    /* Official Gradient Header */
     .form-header {
         background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
         color: white;
@@ -31,7 +27,6 @@
         text-align: center;
         border-bottom: 5px solid #ffc107;
     }
-
     .form-header h2 {
         font-family: 'Times New Roman', Times, serif;
         font-weight: 700;
@@ -39,8 +34,6 @@
         margin-bottom: 5px;
         text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
     }
-
-    /* Modern Paper Input & Dropdown Design */
     .paper-input {
         border: none !important;
         border-bottom: 2px dashed #b0bec5 !important;
@@ -52,14 +45,11 @@
         font-weight: 600;
         transition: all 0.3s ease;
     }
-    
     .paper-input:focus {
         border-bottom: 2px solid #1e3c72 !important;
         background-color: #f8fafe !important;
         outline: none !important;
     }
-
-    /* Section Headings */
     .section-title {
         color: #1e3c72;
         font-weight: 700;
@@ -71,7 +61,6 @@
         display: flex;
         align-items: center;
     }
-    
     .section-icon {
         background-color: #e9ecef;
         color: #1e3c72;
@@ -84,8 +73,6 @@
         margin-right: 12px;
         font-size: 1rem;
     }
-
-    /* Custom Group Boxes for Radios */
     .highlight-box {
         background-color: #f8fafe;
         border-left: 4px solid #1e3c72;
@@ -93,8 +80,6 @@
         border-radius: 6px;
         margin-bottom: 20px;
     }
-
-    /* Radio Buttons Upgrade */
     .custom-check {
         width: 1.25rem;
         height: 1.25rem;
@@ -110,14 +95,12 @@
         border-color: #1e3c72 !important;
         box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
     }
-
     .form-label-custom {
         font-weight: 600;
         color: #495057;
         margin-bottom: 0;
         white-space: nowrap;
     }
-
     .validation-text {
         font-size: 0.85rem;
         font-style: italic;
@@ -128,12 +111,10 @@
 
 <div class="container my-5" style="max-width: 950px;">
     
-    <!-- Error Summary -->
     <div asp-validation-summary="All" class="text-danger fw-bold mb-4 bg-white p-3 rounded shadow-sm border-start border-danger border-4 validation-summary-errors d-none"></div>
 
     <div class="form-card">
         
-        <!-- Beautiful Gradient Header -->
         <div class="form-header">
             <h2>NATIONAL ELECTRONICS COMPLEX OF PAKISTAN</h2>
             <h5 class="mb-2 fw-light opacity-75">(Directorate of Works & Services)</h5>
@@ -155,7 +136,7 @@
                 @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="Id" />
 
-                <!-- Top Reference Section -->
+                <!-- Reference Number Section -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm border">
                     <div class="fw-bold fs-5 text-dark mb-2 mb-md-0">
                         <i class="bi bi-bookmark-star-fill text-warning me-2"></i> Part B- Works & Services
@@ -169,7 +150,7 @@
                     </div>
                 </div>
 
-                <!-- Section 1 -->
+                <!-- SECTION 1 -->
                 <div class="section-title">
                     <div class="section-icon"><i class="bi bi-1-circle-fill"></i></div>
                     Registration / Estimation
@@ -201,8 +182,8 @@
                         </div>
                         <span asp-validation-for="NameTasked" class="text-danger validation-text"></span>
                     </div>
+                    
                     <div class="col-md-6">
-                        <!-- 1st Designation Dropdown (Connected with Database) -->
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Designation:</label>
                             <select asp-for="Designation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
@@ -214,13 +195,15 @@
                 </div>
 
                 <div class="row g-4 mb-4">
+                    <!-- Estimated Cost Input (type="text" kar diya hai taake invalid value ka error na aaye) -->
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Estimated Cost (Rs):</label>
-                            <input asp-for="EstimatedCost" type="number" class="form-control paper-input flex-grow-1 fw-bold text-success" />
+                            <input asp-for="EstimatedCost" type="text" class="form-control paper-input flex-grow-1 fw-bold text-success" />
                         </div>
                         <span asp-validation-for="EstimatedCost" class="text-danger validation-text"></span>
                     </div>
+                    
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Details attached at:</label>
@@ -238,7 +221,6 @@
                     <span asp-validation-for="VerifiedByOfficer" class="text-danger validation-text ms-md-4"></span>
                 </div>
 
-                <!-- Highlighted Box for Status -->
                 <div class="highlight-box">
                     <label class="form-label-custom mb-3 d-block text-dark"><i class="bi bi-box-seam me-2"></i>Store Status Verification:</label>
                     <div class="d-flex align-items-center flex-wrap gap-4">
@@ -262,7 +244,7 @@
                     <span asp-validation-for="Recommendation" class="text-danger validation-text ms-md-4"></span>
                 </div>
 
-                <!-- Section 2 -->
+                <!-- SECTION 2 -->
                 <div class="section-title">
                     <div class="section-icon"><i class="bi bi-2-circle-fill"></i></div>
                     Sanction Details
@@ -307,7 +289,7 @@
                     <span asp-validation-for="TechnicalSanctionDir" class="text-danger validation-text ms-md-4"></span>
                 </div>
 
-                <!-- Section 3 -->
+                <!-- SECTION 3 -->
                 <div class="section-title">
                     <div class="section-icon"><i class="bi bi-3-circle-fill"></i></div>
                     Execution Phase
@@ -321,8 +303,8 @@
                         </div>
                         <span asp-validation-for="ExecutionOfficerIncharge" class="text-danger validation-text"></span>
                     </div>
+                    
                     <div class="col-md-6">
-                        <!-- 2nd Designation Dropdown (Connected with Database) -->
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Designation:</label>
                             <select asp-for="ExecutionOfficerDesignation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
@@ -341,8 +323,8 @@
                         </div>
                         <span asp-validation-for="DeployedStaff" class="text-danger validation-text"></span>
                     </div>
+                    
                     <div class="col-md-6">
-                        <!-- 3rd Designation Dropdown (agar aap Deployed Staff ke liye bhi dropdown chahte hain) -->
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Designation:</label>
                             <select asp-for="DeployedStaffDesignation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
@@ -353,7 +335,7 @@
                     </div>
                 </div>
 
-                <!-- Section 4 -->
+                <!-- SECTION 4 -->
                 <div class="section-title">
                     <div class="section-icon"><i class="bi bi-4-circle-fill"></i></div>
                     Recoupment / Redirect

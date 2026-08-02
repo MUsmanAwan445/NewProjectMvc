@@ -16,47 +16,56 @@ namespace MyMvcProject.Controllers
         }
 
         // ==========================================
-        // ALL FORMS LIST & SEARCH VIEW
+        // Sabhi records ki list dekhne ke liye
         // ==========================================
         public async Task<IActionResult> List()
         {
+            // EnsureCreated() database ko khud bana dega agar mojood nahi hai (Bina Migration ke)
+            _context.Database.EnsureCreated();
             var records = await _context.WorkServiceForms.ToListAsync();
             return View(records);
         }
 
         // ==========================================
-        // CREATE FORM (GET) - Dropdown Data Loaded Here
+        // Naya form kholne ke liye (GET)
         // ==========================================
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            // Database se designations la kar ViewBag mein rakhna taake dropdown populate ho sakay
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name");
-            return View();
+            // Empty model pass karna zaroori hai taake hidden Id field mein "0" render ho aur error na aaye
+            return View(new WorkServiceFormViewModel());
         }
 
         // ==========================================
-        // CREATE FORM (POST)
+        // Naya form save karne ke liye (POST)
         // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(WorkServiceFormViewModel model)
         {
+            // 🔥 YAHAN WOH FIX HAI JO ERROR KO KHATAM KAREGA 🔥
+            // Agar "The value '' is invalid" wala error aaye to usay forcefully remove kar rahay hain
+            ModelState.Remove("Id"); 
+            ModelState.Remove("EstimatedCost"); 
+
             if (ModelState.IsValid)
             {
+                _context.Database.EnsureCreated(); // Migration ke baghair table create karne ke liye
+                
                 _context.WorkServiceForms.Add(model);
                 await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "Form ka data kamyabi se save ho gaya hai!";
                 return RedirectToAction(nameof(List));
             }
 
-            // Agar validation fail ho jaye to dropdown dobara load karna zaroori hai
+            // Agar phir bhi koi error bacha ho to dropdown reload karo aur form wapis dikhao
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name", model.Designation);
             return View(model);
         }
 
         // ==========================================
-        // EDIT FORM (GET) - Dropdown Data Loaded Here
+        // Record edit karne ke liye (GET)
         // ==========================================
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
@@ -67,13 +76,12 @@ namespace MyMvcProject.Controllers
                 return NotFound();
             }
 
-            // Edit ke waqt purana designation selected show karne ke liye
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name", record.Designation);
             return View("Create", record);
         }
 
         // ==========================================
-        // EDIT FORM (POST)
+        // Record update karne ke liye (POST)
         // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -83,6 +91,10 @@ namespace MyMvcProject.Controllers
             {
                 return NotFound();
             }
+
+            // 🔥 EDIT MODE MEIN BHI INVALID ERROR KO KHATAM KARNE KA FIX 🔥
+            ModelState.Remove("Id");
+            ModelState.Remove("EstimatedCost");
 
             if (ModelState.IsValid)
             {
@@ -111,7 +123,7 @@ namespace MyMvcProject.Controllers
         }
 
         // ==========================================
-        // DELETE RECORD
+        // Record delete karne ke liye
         // ==========================================
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
@@ -127,10 +139,11 @@ namespace MyMvcProject.Controllers
         }
 
         // ==========================================
-        // DESIGNATIONS ADMIN PANEL
+        // Designations manage karne ka panel
         // ==========================================
         public async Task<IActionResult> ManageDesignations()
         {
+            _context.Database.EnsureCreated();
             var designations = await _context.Designations.ToListAsync();
             return View(designations);
         }

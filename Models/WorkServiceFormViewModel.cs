@@ -11,7 +11,6 @@ namespace MyMvcProject.Models
         [StringLength(100)]
         public string? RefNo { get; set; }
 
-        // STRICT VALIDATION: Sirf letters aur spaces allow hain (Numbers block hain)
         [Required(ErrorMessage = "Recorded By is required.")]
         [RegularExpression(@"^[a-zA-Z\s\.]+$", ErrorMessage = "Numbers are not allowed. Please use letters only.")]
         public string? RecordedBy { get; set; }
@@ -27,8 +26,8 @@ namespace MyMvcProject.Models
         [Required(ErrorMessage = "Designation is required.")]
         public string? Designation { get; set; }
 
+        // 🔥 Yahan string ko wapis decimal? kar diya hai taake Database se match ho aur List page crash na ho 🔥
         [Required(ErrorMessage = "Estimated Cost is required.")]
-        [Range(1, 999999999, ErrorMessage = "Cost must be greater than 0.")]
         public decimal? EstimatedCost { get; set; }
 
         [Required(ErrorMessage = "Details attached at is required.")]

@@ -427,3 +427,4 @@ C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\refint\MyMvcProject.dl
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.pdb
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.genruntimeconfig.cache
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\ref\MyMvcProject.dll
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.sourcelink.json
