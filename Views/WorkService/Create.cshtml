@@ -10,102 +10,38 @@
 }
 
 <style>
-    body {
-        background-color: #f4f7f6;
-    }
-    .form-card {
-        border-radius: 12px;
-        border: none;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        background-color: #ffffff;
-        overflow: hidden;
-    }
-    .form-header {
-        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-        color: white;
-        padding: 40px 20px;
-        text-align: center;
-        border-bottom: 5px solid #ffc107;
-    }
-    .form-header h2 {
-        font-family: 'Times New Roman', Times, serif;
-        font-weight: 700;
-        letter-spacing: 1px;
-        margin-bottom: 5px;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-    }
-    .paper-input {
+    body { background-color: #f4f7f6; }
+    .form-card { border-radius: 12px; border: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); background-color: #ffffff; overflow: hidden; }
+    .form-header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px 20px; text-align: center; border-bottom: 5px solid #ffc107; }
+    .form-header h2 { font-family: 'Times New Roman', Times, serif; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+    .paper-input { border: none !important; border-bottom: 2px dashed #b0bec5 !important; border-radius: 0 !important; background-color: transparent !important; padding: 6px 12px !important; box-shadow: none !important; color: #1e3c72 !important; font-weight: 600; transition: all 0.3s ease; }
+    .paper-input:focus { border-bottom: 2px solid #1e3c72 !important; background-color: #f8fafe !important; outline: none !important; }
+    .section-title { color: #1e3c72; font-weight: 700; font-size: 1.2rem; margin-top: 40px; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #e9ecef; display: flex; align-items: center; }
+    .section-icon { background-color: #e9ecef; color: #1e3c72; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 12px; font-size: 1rem; }
+    .highlight-box { background-color: #f8fafe; border-left: 4px solid #1e3c72; padding: 20px; border-radius: 6px; margin-bottom: 20px; }
+    .custom-check { width: 1.25rem; height: 1.25rem; cursor: pointer; border-radius: 50% !important; -webkit-appearance: none; appearance: none; border: 2px solid #adb5bd; transition: 0.2s; }
+    .custom-check:checked { background-color: #1e3c72; border-color: #1e3c72 !important; box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2); }
+    .form-label-custom { font-weight: 600; color: #495057; margin-bottom: 0; white-space: nowrap; }
+    .validation-text { font-size: 0.85rem; font-style: italic; margin-top: 4px; display: block; }
+    
+    /* 🔥 Select2 Dropdown Custom Styling (Paper-input se match karne ke liye) 🔥 */
+    .select2-container--default .select2-selection--single {
         border: none !important;
         border-bottom: 2px dashed #b0bec5 !important;
         border-radius: 0 !important;
         background-color: transparent !important;
-        padding: 6px 12px !important;
-        box-shadow: none !important;
+        height: 38px !important;
+        padding-top: 4px !important;
+        font-weight: 600 !important;
         color: #1e3c72 !important;
-        font-weight: 600;
-        transition: all 0.3s ease;
     }
-    .paper-input:focus {
+    .select2-container--default .select2-selection--single:focus,
+    .select2-container--default.select2-container--open .select2-selection--single {
         border-bottom: 2px solid #1e3c72 !important;
         background-color: #f8fafe !important;
-        outline: none !important;
     }
-    .section-title {
-        color: #1e3c72;
-        font-weight: 700;
-        font-size: 1.2rem;
-        margin-top: 40px;
-        margin-bottom: 25px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #e9ecef;
-        display: flex;
-        align-items: center;
-    }
-    .section-icon {
-        background-color: #e9ecef;
-        color: #1e3c72;
-        width: 35px;
-        height: 35px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        margin-right: 12px;
-        font-size: 1rem;
-    }
-    .highlight-box {
-        background-color: #f8fafe;
-        border-left: 4px solid #1e3c72;
-        padding: 20px;
-        border-radius: 6px;
-        margin-bottom: 20px;
-    }
-    .custom-check {
-        width: 1.25rem;
-        height: 1.25rem;
-        cursor: pointer;
-        border-radius: 50% !important;
-        -webkit-appearance: none;
-        appearance: none;
-        border: 2px solid #adb5bd;
-        transition: 0.2s;
-    }
-    .custom-check:checked {
-        background-color: #1e3c72;
-        border-color: #1e3c72 !important;
-        box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2);
-    }
-    .form-label-custom {
-        font-weight: 600;
-        color: #495057;
-        margin-bottom: 0;
-        white-space: nowrap;
-    }
-    .validation-text {
-        font-size: 0.85rem;
-        font-style: italic;
-        margin-top: 4px;
-        display: block;
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 36px !important;
     }
 </style>
 
@@ -132,19 +68,27 @@
         </div>
 
         <div class="card-body p-4 p-md-5">
-            <!-- 🔥 YAHAN enctype="multipart/form-data" ADD KIYA HAI TAQAY PICTURE UPLOAD HO SAKAY 🔥 -->
-            <form asp-controller="WorkService" asp-action="@actionToCall" method="post" enctype="multipart/form-data">
+            <form asp-controller="WorkService" asp-action="@actionToCall" method="post" enctype="multipart/form-data" id="workServiceForm">
                 @Html.AntiForgeryToken()
-                
-                <!-- Hidden fields zaroori hain taake update ke waqt purana data miss na ho -->
                 <input type="hidden" asp-for="Id" />
-                <input type="hidden" asp-for="ImagePath" /> 
+                <input type="hidden" asp-for="ProfilePicPath" id="ProfilePicPathInput" />
 
-                <!-- Reference Number Section -->
-                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm border">
-                    <div class="fw-bold fs-5 text-dark mb-2 mb-md-0">
-                        <i class="bi bi-bookmark-star-fill text-warning me-2"></i> Part B- Works & Services
+                <!-- PROFILE PICTURE -->
+                <div class="text-center mb-5 p-4 bg-light rounded shadow-sm border">
+                    <div class="mb-3 position-relative d-inline-block">
+                        <img id="profilePreview" src="@(!string.IsNullOrEmpty(Model?.ProfilePicPath) ? Model.ProfilePicPath : "/Images/default-user.png")" alt="Profile Picture" class="rounded-circle shadow" style="width: 130px; height: 130px; object-fit: cover; border: 4px solid #fff;" />
                     </div>
+                    <div>
+                        <label for="ProfileImage" class="btn btn-outline-primary btn-sm rounded-pill fw-bold px-3">
+                            <i class="bi bi-camera-fill me-1"></i> Upload Profile Picture
+                        </label>
+                        <input asp-for="ProfileImage" type="file" id="ProfileImage" class="d-none" accept="image/*" />
+                        <span asp-validation-for="ProfileImage" class="text-danger validation-text mt-1"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm border">
+                    <div class="fw-bold fs-5 text-dark mb-2 mb-md-0"><i class="bi bi-bookmark-star-fill text-warning me-2"></i> Part B- Works & Services</div>
                     <div class="d-flex align-items-end">
                         <span class="me-2 fw-bold text-secondary">Ref. No. W&S-20/JC/2018/</span>
                         <div>
@@ -155,10 +99,7 @@
                 </div>
 
                 <!-- SECTION 1 -->
-                <div class="section-title">
-                    <div class="section-icon"><i class="bi bi-1-circle-fill"></i></div>
-                    Registration / Estimation
-                </div>
+                <div class="section-title"><div class="section-icon"><i class="bi bi-1-circle-fill"></i></div>Registration / Estimation</div>
 
                 <div class="row g-4 mb-4">
                     <div class="col-md-12">
@@ -168,7 +109,6 @@
                         </div>
                         <span asp-validation-for="RecordedBy" class="text-danger validation-text ms-md-4"></span>
                     </div>
-
                     <div class="col-md-12">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Officer Incharge: <span class="text-muted fw-normal">AM/Mgr (Electrical/HVAC/Civil)</span></label>
@@ -190,9 +130,12 @@
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Designation:</label>
-                            <select asp-for="Designation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
-                                <option value="">-- Select Designation --</option>
-                            </select>
+                            <!-- 🔥 Select2 Dropdown Yahan Hai 🔥 -->
+                            <div class="flex-grow-1">
+                                <select asp-for="Designation" class="form-control select2-designation w-100" asp-items="ViewBag.Designations">
+                                    <option value="">-- Select or type new --</option>
+                                </select>
+                            </div>
                         </div>
                         <span asp-validation-for="Designation" class="text-danger validation-text"></span>
                     </div>
@@ -206,7 +149,6 @@
                         </div>
                         <span asp-validation-for="EstimatedCost" class="text-danger validation-text"></span>
                     </div>
-                    
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Details attached at:</label>
@@ -214,24 +156,6 @@
                         </div>
                         <span asp-validation-for="DetailsAttachedAt" class="text-danger validation-text"></span>
                     </div>
-                </div>
-
-                <!-- 🔥 IMAGE UPLOAD SECTION 🔥 -->
-                <div class="highlight-box mt-4 mb-4" style="background-color: #f1f8ff; border-left-color: #0d6efd;">
-                    <label class="form-label-custom mb-3 d-block text-dark">
-                        <i class="bi bi-image me-2 text-primary"></i>Upload Reference Picture (Optional):
-                    </label>
-                    
-                    <input asp-for="ImageFile" type="file" class="form-control paper-input" accept="image/*" />
-                    
-                    <!-- Agar edit mode mein tasveer pehle se mojud ho, to preview dikhaye -->
-                    @if (!string.IsNullOrEmpty(Model?.ImagePath))
-                    {
-                        <div class="mt-3 p-2 border rounded bg-white" style="display: inline-block;">
-                            <p class="text-muted small mb-1 fw-bold">Current Uploaded Image:</p>
-                            <img src="@Model.ImagePath" alt="Uploaded Reference" style="max-height: 180px; max-width: 100%; border-radius: 8px;" class="shadow-sm border" />
-                        </div>
-                    }
                 </div>
 
                 <div class="mb-4">
@@ -266,37 +190,22 @@
                 </div>
 
                 <!-- SECTION 2 -->
-                <div class="section-title">
-                    <div class="section-icon"><i class="bi bi-2-circle-fill"></i></div>
-                    Sanction Details
-                </div>
+                <div class="section-title"><div class="section-icon"><i class="bi bi-2-circle-fill"></i></div>Sanction Details</div>
 
                 <div class="highlight-box">
                     <label class="form-label-custom mb-3 d-block text-dark"><i class="bi bi-cash-coin me-2"></i>Select Budget/Sanction Type:</label>
                     <div class="row g-3">
                         <div class="col-sm-6 col-md-3">
-                            <div class="form-check d-flex align-items-center">
-                                <input asp-for="SanctionType" type="radio" value="Imprest Advance" class="form-check-input custom-check me-2 m-0" id="sanc1" />
-                                <label class="form-check-label cursor-pointer" for="sanc1">Imprest Advance</label>
-                            </div>
+                            <div class="form-check d-flex align-items-center"><input asp-for="SanctionType" type="radio" value="Imprest Advance" class="form-check-input custom-check me-2 m-0" id="sanc1" /><label class="form-check-label cursor-pointer" for="sanc1">Imprest Advance</label></div>
                         </div>
                         <div class="col-sm-6 col-md-3">
-                            <div class="form-check d-flex align-items-center">
-                                <input asp-for="SanctionType" type="radio" value="W&S Budget" class="form-check-input custom-check me-2 m-0" id="sanc2" />
-                                <label class="form-check-label cursor-pointer" for="sanc2">W&S Budget</label>
-                            </div>
+                            <div class="form-check d-flex align-items-center"><input asp-for="SanctionType" type="radio" value="W&S Budget" class="form-check-input custom-check me-2 m-0" id="sanc2" /><label class="form-check-label cursor-pointer" for="sanc2">W&S Budget</label></div>
                         </div>
                         <div class="col-sm-6 col-md-3">
-                            <div class="form-check d-flex align-items-center">
-                                <input asp-for="SanctionType" type="radio" value="User Budget" class="form-check-input custom-check me-2 m-0" id="sanc3" />
-                                <label class="form-check-label cursor-pointer" for="sanc3">User Budget</label>
-                            </div>
+                            <div class="form-check d-flex align-items-center"><input asp-for="SanctionType" type="radio" value="User Budget" class="form-check-input custom-check me-2 m-0" id="sanc3" /><label class="form-check-label cursor-pointer" for="sanc3">User Budget</label></div>
                         </div>
                         <div class="col-sm-6 col-md-3">
-                            <div class="form-check d-flex align-items-center">
-                                <input asp-for="SanctionType" type="radio" value="Any Other Budget" class="form-check-input custom-check me-2 m-0" id="sanc4" />
-                                <label class="form-check-label cursor-pointer" for="sanc4">Any Other Budget</label>
-                            </div>
+                            <div class="form-check d-flex align-items-center"><input asp-for="SanctionType" type="radio" value="Any Other Budget" class="form-check-input custom-check me-2 m-0" id="sanc4" /><label class="form-check-label cursor-pointer" for="sanc4">Any Other Budget</label></div>
                         </div>
                     </div>
                     <span asp-validation-for="SanctionType" class="text-danger validation-text mt-2"></span>
@@ -311,10 +220,7 @@
                 </div>
 
                 <!-- SECTION 3 -->
-                <div class="section-title">
-                    <div class="section-icon"><i class="bi bi-3-circle-fill"></i></div>
-                    Execution Phase
-                </div>
+                <div class="section-title"><div class="section-icon"><i class="bi bi-3-circle-fill"></i></div>Execution Phase</div>
 
                 <div class="row g-4 mb-4">
                     <div class="col-md-6">
@@ -328,39 +234,79 @@
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Designation:</label>
-                            <select asp-for="ExecutionOfficerDesignation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
-                                <option value="">-- Select Designation --</option>
-                            </select>
+                            <!-- 🔥 Select2 Dropdown Yahan Hai 🔥 -->
+                            <div class="flex-grow-1">
+                                <select asp-for="ExecutionOfficerDesignation" class="form-control select2-designation w-100" asp-items="ViewBag.Designations">
+                                    <option value="">-- Select or type new --</option>
+                                </select>
+                            </div>
                         </div>
                         <span asp-validation-for="ExecutionOfficerDesignation" class="text-danger validation-text"></span>
                     </div>
                 </div>
 
-                <div class="row g-4 mb-4">
-                    <div class="col-md-6">
-                        <div class="d-flex align-items-end">
-                            <label class="me-3 form-label-custom">Deployed Staff:</label>
-                            <input asp-for="DeployedStaff" class="form-control paper-input flex-grow-1" />
-                        </div>
-                        <span asp-validation-for="DeployedStaff" class="text-danger validation-text"></span>
+                <!-- 🔥 TEAM SECTION 🔥 -->
+                <div class="highlight-box p-4" style="background-color: #f8fafe;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                        <label class="fw-bold fs-5 m-0 text-primary">
+                            <i class="bi bi-people-fill me-2"></i>Deployed Staff (Team)
+                        </label>
+                        <button type="button" class="btn btn-sm btn-success fw-bold" onclick="addStaffRow()">
+                            <i class="bi bi-plus-circle me-1"></i> Add Member
+                        </button>
                     </div>
                     
-                    <div class="col-md-6">
-                        <div class="d-flex align-items-end">
-                            <label class="me-3 form-label-custom">Designation:</label>
-                            <select asp-for="DeployedStaffDesignation" class="form-control paper-input flex-grow-1" asp-items="ViewBag.Designations">
-                                <option value="">-- Select Designation --</option>
-                            </select>
-                        </div>
-                        <span asp-validation-for="DeployedStaffDesignation" class="text-danger validation-text"></span>
-                    </div>
+                    <table class="table table-bordered table-sm bg-white" id="staffTable">
+                        <thead class="table-secondary text-center">
+                            <tr>
+                                <th>Staff Name</th>
+                                <th>Designation</th>
+                                <th style="width: 80px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffBody">
+                            @if (Model != null && Model.DeployedStaffMembers != null && Model.DeployedStaffMembers.Any())
+                            {
+                                int index = 0;
+                                foreach (var staff in Model.DeployedStaffMembers)
+                                {
+                                    <tr id="row_@index">
+                                        <input type="hidden" name="DeployedStaffMembers.Index" value="@index" />
+                                        <td>
+                                            <input type="text" name="DeployedStaffMembers[@index].StaffName" value="@staff.StaffName" class="form-control paper-input text-dark" required placeholder="Enter Name" />
+                                        </td>
+                                        <td>
+                                            <!-- 🔥 Select2 Dropdown Yahan Hai 🔥 -->
+                                            <select name="DeployedStaffMembers[@index].StaffDesignation" id="staffDesig_@index" class="form-control select2-designation w-100" required>
+                                                <option value="">-- Select or type new --</option>
+                                                @foreach(var d in (SelectList)ViewBag.Designations)
+                                                {
+                                                    if (d.Value == staff.StaffDesignation)
+                                                    {
+                                                        <option value="@d.Value" selected="selected">@d.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@d.Value">@d.Text</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </td>
+                                        <td class="text-center align-middle">
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeStaffRow(@index)">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    index++;
+                                }
+                            }
+                        </tbody>
+                    </table>
                 </div>
 
                 <!-- SECTION 4 -->
-                <div class="section-title">
-                    <div class="section-icon"><i class="bi bi-4-circle-fill"></i></div>
-                    Recoupment / Redirect
-                </div>
+                <div class="section-title"><div class="section-icon"><i class="bi bi-4-circle-fill"></i></div>Recoupment / Redirect</div>
 
                 <div class="mb-5">
                     <div class="d-flex align-items-end">
@@ -370,7 +316,6 @@
                     <span asp-validation-for="RecoupmentDirWS" class="text-danger validation-text ms-md-4"></span>
                 </div>
 
-                <!-- Action Buttons -->
                 <div class="d-flex justify-content-between mt-5 pt-4 border-top">
                     <a asp-action="List" class="btn btn-outline-secondary btn-lg px-4 py-2 rounded-pill fw-bold">
                         <i class="bi bi-arrow-left me-2"></i> Back to List
@@ -399,12 +344,109 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
         
+        <!-- 🔥 SELECT2 LIBRARY CDN (yeh jadoo karegi) 🔥 -->
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
         <script>
             $(document).ready(function () {
                 if ($(".input-validation-error").length > 0) {
                     $(".validation-summary-errors").removeClass("d-none").hide().fadeIn(800);
                 }
+
+                // 🔥 INIT SELECT2 🔥 
+                // Yeh function simple dropdown ko "Search & Type" wale dropdown mein badal dega
+                function initializeSelect2() {
+                    $('.select2-designation').select2({
+                        tags: true, // Yeh property allow karti hai ke user naya naam type kar ke add kar sakay!
+                        placeholder: "-- Select or type new --",
+                        allowClear: true,
+                        width: '100%'
+                    });
+                }
+                
+                // Form open hote hi initialize karein
+                initializeSelect2();
+
+                var existingRowCount = $('#staffBody tr').length;
+                if(existingRowCount === 0) {
+                    addStaffRow();
+                }
+
+                $('#ProfileImage').change(function () {
+                    var fileInput = this;
+                    if (fileInput.files && fileInput.files[0]) {
+                        var formData = new FormData();
+                        formData.append("ProfileImage", fileInput.files[0]);
+
+                        $.ajax({
+                            url: '@Url.Action("UploadProfilePic", "WorkService")',
+                            type: 'POST',
+                            data: formData,
+                            contentType: false,
+                            processData: false,
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#profilePreview').attr('src', response.imgPath);
+                                    $('#ProfilePicPathInput').val(response.imgPath);
+                                } else {
+                                    alert("Error: " + response.message);
+                                }
+                            },
+                            error: function () {
+                                alert("Something went wrong while uploading the image.");
+                            }
+                        });
+                    }
+                });
             });
+
+            let staffIndex = @(Model?.DeployedStaffMembers?.Count ?? 0); 
+            
+            function addStaffRow() {
+                
+                let options = '';
+                @foreach(var d in (SelectList)ViewBag.Designations)
+                {
+                    @:options += '<option value="@d.Value">@d.Text</option>';
+                }
+
+                let html = `
+                    <tr id="row_${staffIndex}">
+                        <input type="hidden" name="DeployedStaffMembers.Index" value="${staffIndex}" />
+                        <td>
+                            <input type="text" name="DeployedStaffMembers[${staffIndex}].StaffName" class="form-control paper-input text-dark" required placeholder="Enter Name" />
+                        </td>
+                        <td>
+                            <select name="DeployedStaffMembers[${staffIndex}].StaffDesignation" id="staffDesig_${staffIndex}" class="form-control select2-designation w-100" required>
+                                <option value="">-- Select or type new --</option>
+                                ${options}
+                            </select>
+                        </td>
+                        <td class="text-center align-middle">
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeStaffRow(${staffIndex})">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                
+                $("#staffBody").append(html);
+                
+                // Nayi row add karne ke baad usko bhi Select2 (Search & Add dropdown) bana dena
+                $(`#staffDesig_${staffIndex}`).select2({
+                    tags: true, // Allows typing new names
+                    placeholder: "-- Select or type new --",
+                    allowClear: true,
+                    width: '100%'
+                });
+                
+                staffIndex++;
+            }
+
+            function removeStaffRow(index) {
+                $(`#row_${index}`).remove();
+            }
         </script>
     }
 }

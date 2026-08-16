@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - NECOP Works & Services</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .login-card { background: white; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); width: 100%; max-width: 450px; padding: 40px; }
+        .login-header { text-align: center; margin-bottom: 25px; }
+        .login-header h3 { color: #1e3c72; font-weight: 700; }
+        .form-control { padding: 12px 20px; border-radius: 30px; background-color: #f8f9fa; border: 1px solid #ced4da; }
+        .form-control:focus { box-shadow: none; border-color: #1e3c72; background-color: #fff; }
+        .btn-login { background-color: #198754; color: white; border-radius: 30px; padding: 12px; font-weight: bold; width: 100%; border: none; transition: 0.3s; }
+        .btn-login:hover { background-color: #146c43; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-header">
+            <i class="bi bi-person-plus-fill text-success mb-2" style="font-size: 3rem;"></i>
+            <h3>CREATE ACCOUNT</h3>
+            <p class="text-muted small">Register for NECOP Portal</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center rounded-3 p-2 fw-bold small">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Signup" asp-controller="Account" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary ms-2 small">Full Name</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0" style="border-radius: 30px 0 0 30px;"><i class="bi bi-person-badge text-muted"></i></span>
+                    <input type="text" name="fullname" class="form-control border-start-0" placeholder="e.g. Usman Ali" required style="border-radius: 0 30px 30px 0;" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary ms-2 small">Choose Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0" style="border-radius: 30px 0 0 30px;"><i class="bi bi-person-fill text-muted"></i></span>
+                    <input type="text" name="username" class="form-control border-start-0" placeholder="Unique username" required style="border-radius: 0 30px 30px 0;" />
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary ms-2 small">Create Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0" style="border-radius: 30px 0 0 30px;"><i class="bi bi-key-fill text-muted"></i></span>
+                    <input type="password" name="password" class="form-control border-start-0" placeholder="Strong password" required style="border-radius: 0 30px 30px 0;" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-login shadow-sm"><i class="bi bi-check-circle-fill me-2"></i> REGISTER</button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top">
+            <p class="text-muted small mb-0">Already have an account?</p>
+            <a asp-action="Login" asp-controller="Account" class="text-decoration-none fw-bold" style="color: #198754;">Back to Login</a>
+        </div>
+    </div>
+
+</body>
+</html>

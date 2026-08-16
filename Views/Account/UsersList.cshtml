@@ -1,0 +1,139 @@
+@model IEnumerable<MyMvcProject.Models.AppUser>
+
+@{
+    ViewData["Title"] = "Admin Panel - Users List";
+    // Layout automatically _Layout.cshtml se pick hoga
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+    .table-container {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .table thead {
+        background-color: #24426b;
+        color: white;
+    }
+    .table th {
+        font-weight: 600;
+        border: none;
+    }
+    .table tbody tr {
+        vertical-align: middle;
+        transition: 0.3s;
+    }
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    .badge-role {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 20px;
+    }
+    .btn-action {
+        border-radius: 6px;
+        padding: 5px 10px;
+        margin: 0 3px;
+        transition: 0.3s;
+    }
+    .btn-action:hover {
+        transform: scale(1.1);
+    }
+</style>
+
+<div class="container my-5">
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4 rounded-3" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Success!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="table-container">
+        <!-- Top Section of Table: Title & Buttons -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold text-dark m-0">
+                <i class="bi bi-people-fill me-2 text-primary"></i> Registered Users
+            </h5>
+            <div>
+                <!-- Back to Records Button -->
+                <a asp-controller="WorkService" asp-action="List" class="btn btn-secondary btn-sm fw-bold me-2 shadow-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Records
+                </a>
+                
+                <!-- Add New User Button -->
+                <a asp-controller="Account" asp-action="Signup" class="btn btn-success btn-sm fw-bold shadow-sm">
+                    <i class="bi bi-person-plus-fill me-1"></i> Add New User
+                </a>
+            </div>
+        </div>
+
+        <!-- Table Data -->
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th width="25%">Full Name</th>
+                        <th width="20%">Username</th>
+                        <th width="15%">Role</th>
+                        <th width="25%" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        int counter = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-muted">@counter</td>
+                                <td class="fw-semibold">@item.FullName</td>
+                                <td>@item.Username</td>
+                                <td>
+                                    @if(item.Role == "Admin")
+                                    {
+                                        <span class="badge bg-danger badge-role"><i class="bi bi-shield-lock-fill me-1"></i> Admin</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-primary badge-role"><i class="bi bi-person-fill me-1"></i> User</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <!-- View Button -->
+                                    <a asp-controller="Account" asp-action="ViewUser" asp-route-id="@item.Id" class="btn btn-info btn-sm btn-action text-white shadow-sm" title="View Details">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <!-- Edit Button -->
+                                    <a asp-controller="Account" asp-action="EditUser" asp-route-id="@item.Id" class="btn btn-warning btn-sm btn-action text-dark shadow-sm" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <!-- Delete Button -->
+                                    <a asp-controller="Account" asp-action="DeleteUser" asp-route-id="@item.Id" class="btn btn-danger btn-sm btn-action shadow-sm" title="Delete">
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            counter++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">No records found!</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

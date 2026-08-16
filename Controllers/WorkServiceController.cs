@@ -1,39 +1,70 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MyMvcProject.Models;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Hosting; // Image upload path handling ke liye
-using System.IO; // File operations ke liye
 using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace MyMvcProject.Controllers
 {
+    // 🔥 IS LINE KA MATLAB HAI BINA LOGIN ENTRY BAND HAI 🔥
+    [Authorize] 
     public class WorkServiceController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly IWebHostEnvironment _webHostEnvironment; // Web environment access karne ke liye
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        // Constructor mein IWebHostEnvironment inject kiya hai
         public WorkServiceController(ApplicationDbContext context, IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
             _webHostEnvironment = webHostEnvironment;
         }
 
-        // ==========================================
-        // Sabhi records ki list dekhne ke liye
-        // ==========================================
+        private async Task SaveNewDesignationsAutomatically(WorkServiceFormViewModel model)
+        {
+            if (!string.IsNullOrWhiteSpace(model.Designation) && !await _context.Designations.AnyAsync(d => d.Name == model.Designation))
+            {
+                _context.Designations.Add(new Designation { Name = model.Designation });
+                await _context.SaveChangesAsync();
+            }
+
+            if (!string.IsNullOrWhiteSpace(model.ExecutionOfficerDesignation) && !await _context.Designations.AnyAsync(d => d.Name == model.ExecutionOfficerDesignation))
+            {
+                _context.Designations.Add(new Designation { Name = model.ExecutionOfficerDesignation });
+                await _context.SaveChangesAsync();
+            }
+
+            if (model.DeployedStaffMembers != null)
+            {
+                foreach (var staff in model.DeployedStaffMembers)
+                {
+                    if (!string.IsNullOrWhiteSpace(staff.StaffDesignation) && !await _context.Designations.AnyAsync(d => d.Name == staff.StaffDesignation))
+                    {
+                        _context.Designations.Add(new Designation { Name = staff.StaffDesignation });
+                        await _context.SaveChangesAsync();
+                    }
+                }
+            }
+        }
+
         public async Task<IActionResult> List()
         {
             _context.Database.EnsureCreated();
-            var records = await _context.WorkServiceForms.ToListAsync();
+            var query = _context.WorkServiceForms.Include(f => f.DeployedStaffMembers).AsQueryable();
+
+            // 🔥 RBAC: Agar Admin NAHI hai, toh sirf uske apne banaye hue forms dikhao 🔥
+            if (!User.IsInRole("Admin"))
+            {
+                query = query.Where(f => f.CreatorUsername == User.Identity.Name);
+            }
+
+            var records = await query.ToListAsync();
             return View(records);
         }
 
-        // ==========================================
-        // Naya form kholne ke liye (GET)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -41,44 +72,41 @@ namespace MyMvcProject.Controllers
             return View(new WorkServiceFormViewModel());
         }
 
-        // ==========================================
-        // Naya form save karne ke liye (POST)
-        // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(WorkServiceFormViewModel model)
         {
-            ModelState.Remove("Id"); 
-            ModelState.Remove("EstimatedCost"); 
+            ModelState.Remove("Id");
+            ModelState.Remove("EstimatedCost");
+            ModelState.Remove("ProfileImage");
 
             if (ModelState.IsValid)
             {
-                _context.Database.EnsureCreated(); 
+                _context.Database.EnsureCreated();
+                
+                await SaveNewDesignationsAutomatically(model);
+                
+                // 🔥 RBAC: Form save karte waqt User ka naam save kar lo 🔥
+                model.CreatorUsername = User.Identity.Name;
 
-                // 🔥 IMAGE UPLOAD LOGIC 🔥
-                if (model.ImageFile != null)
+                if (model.ProfileImage != null && model.ProfileImage.Length > 0)
                 {
-                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-                    
-                    if (!Directory.Exists(uploadsFolder))
-                    {
-                        Directory.CreateDirectory(uploadsFolder);
-                    }
+                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                    if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
 
-                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ImageFile.FileName;
+                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ProfileImage.FileName;
                     string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
                     using (var fileStream = new FileStream(filePath, FileMode.Create))
                     {
-                        await model.ImageFile.CopyToAsync(fileStream);
+                        await model.ProfileImage.CopyToAsync(fileStream);
                     }
-
-                    model.ImagePath = "/uploads/" + uniqueFileName;
+                    model.ProfilePicPath = "/Images/" + uniqueFileName;
                 }
 
                 _context.WorkServiceForms.Add(model);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = "Form aur image kamyabi se save ho gaye hai!";
+                TempData["SuccessMessage"] = "Form Data & Team Saved Successfully!";
                 return RedirectToAction(nameof(List));
             }
 
@@ -86,75 +114,93 @@ namespace MyMvcProject.Controllers
             return View(model);
         }
 
-        // ==========================================
-        // Record edit karne ke liye (GET)
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var record = await _context.WorkServiceForms.FindAsync(id);
-            if (record == null)
+            var record = await _context.WorkServiceForms
+                .Include(m => m.DeployedStaffMembers)
+                .FirstOrDefaultAsync(m => m.Id == id);
+                
+            if (record == null) return NotFound();
+
+            // 🔥 RBAC: Security Check - Agar form kisi aur ka hai toh error dikhao 🔥
+            if (!User.IsInRole("Admin") && record.CreatorUsername != User.Identity.Name)
             {
-                return NotFound();
+                TempData["ErrorMessage"] = "Access Denied! You can only edit your own forms.";
+                return RedirectToAction(nameof(List));
             }
 
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name", record.Designation);
             return View("Create", record);
         }
 
-        // ==========================================
-        // Record update karne ke liye (POST)
-        // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, WorkServiceFormViewModel model)
         {
-            if (id != model.Id)
-            {
-                return NotFound();
-            }
+            if (id != model.Id) return NotFound();
 
             ModelState.Remove("Id");
             ModelState.Remove("EstimatedCost");
+            ModelState.Remove("ProfileImage");
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    // 🔥 EDIT MODE MEIN IMAGE UPDATE LOGIC 🔥
-                    if (model.ImageFile != null)
-                    {
-                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-                        if (!Directory.Exists(uploadsFolder))
-                        {
-                            Directory.CreateDirectory(uploadsFolder);
-                        }
+                    await SaveNewDesignationsAutomatically(model);
 
-                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ImageFile.FileName;
+                    var existingRecord = await _context.WorkServiceForms
+                        .Include(x => x.DeployedStaffMembers)
+                        .FirstOrDefaultAsync(x => x.Id == id);
+
+                    if (existingRecord == null) return NotFound();
+
+                    // 🔥 RBAC: Security Check on POST 🔥
+                    if (!User.IsInRole("Admin") && existingRecord.CreatorUsername != User.Identity.Name)
+                    {
+                        TempData["ErrorMessage"] = "Access Denied! You can only edit your own forms.";
+                        return RedirectToAction(nameof(List));
+                    }
+
+                    // Purana username barqarar rakhein
+                    model.CreatorUsername = existingRecord.CreatorUsername;
+
+                    if (model.ProfileImage != null && model.ProfileImage.Length > 0)
+                    {
+                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                        if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
+
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ProfileImage.FileName;
                         string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
                         using (var fileStream = new FileStream(filePath, FileMode.Create))
                         {
-                            await model.ImageFile.CopyToAsync(fileStream);
+                            await model.ProfileImage.CopyToAsync(fileStream);
                         }
-
-                        model.ImagePath = "/uploads/" + uniqueFileName;
+                        existingRecord.ProfilePicPath = "/Images/" + uniqueFileName;
                     }
 
-                    _context.Update(model);
+                    _context.Entry(existingRecord).CurrentValues.SetValues(model);
+
+                    _context.DeployedStaffMembers.RemoveRange(existingRecord.DeployedStaffMembers);
+                    
+                    if (model.DeployedStaffMembers != null && model.DeployedStaffMembers.Any())
+                    {
+                        foreach (var staff in model.DeployedStaffMembers)
+                        {
+                            staff.Id = 0;
+                            existingRecord.DeployedStaffMembers.Add(staff);
+                        }
+                    }
+
                     await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = "Record kamyabi se update ho gaya hai!";
+                    TempData["SuccessMessage"] = "Record & Team Successfully Updated!";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!_context.WorkServiceForms.Any(e => e.Id == model.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    if (!_context.WorkServiceForms.Any(e => e.Id == model.Id)) return NotFound();
+                    else throw;
                 }
                 return RedirectToAction(nameof(List));
             }
@@ -163,35 +209,73 @@ namespace MyMvcProject.Controllers
             return View("Create", model);
         }
 
-        // ==========================================
-        // Record delete karne ke liye
-        // ==========================================
         [HttpPost]
+        public async Task<IActionResult> UploadProfilePic(IFormFile ProfileImage)
+        {
+            try
+            {
+                if (ProfileImage != null && ProfileImage.Length > 0)
+                {
+                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "Images");
+                    if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
+
+                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + ProfileImage.FileName;
+                    string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    using (var fileStream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await ProfileImage.CopyToAsync(fileStream);
+                    }
+
+                    string relativePath = "/Images/" + uniqueFileName;
+                    return Json(new { success = true, imgPath = relativePath });
+                }
+                return Json(new { success = false, message = "Please select a valid image." });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        // 🔥 RBAC: Sirf Admin delete kar sakta hai 🔥
+        [HttpPost]
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> Delete(int id)
         {
             var record = await _context.WorkServiceForms.FindAsync(id);
             if (record != null)
             {
-                // Optionally: File delete karne ki logic bhi yahan add kar sakte hain
-                if (!string.IsNullOrEmpty(record.ImagePath))
-                {
-                    string existingFilePath = Path.Combine(_webHostEnvironment.WebRootPath, record.ImagePath.TrimStart('/'));
-                    if (System.IO.File.Exists(existingFilePath))
-                    {
-                        System.IO.File.Delete(existingFilePath);
-                    }
-                }
-
                 _context.WorkServiceForms.Remove(record);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = "Record kamyabi se delete ho gaya!";
+                TempData["SuccessMessage"] = "Record Deleted Successfully";
             }
             return RedirectToAction(nameof(List));
         }
 
-        // ==========================================
-        // Designations manage karne ka panel
-        // ==========================================
+        [HttpGet]
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var workServiceForm = await _context.WorkServiceForms
+                .Include(m => m.DeployedStaffMembers)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (workServiceForm == null) return NotFound();
+
+            // 🔥 RBAC: Sirf apna form view kar sakte hain 🔥
+            if (!User.IsInRole("Admin") && workServiceForm.CreatorUsername != User.Identity.Name)
+            {
+                TempData["ErrorMessage"] = "Access Denied! You can only view your own forms.";
+                return RedirectToAction(nameof(List));
+            }
+
+            return View(workServiceForm);
+        }
+
+        // 🔥 RBAC: Designations ka poora section sirf ADMIN access kar sakta hai 🔥
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ManageDesignations()
         {
             _context.Database.EnsureCreated();
@@ -200,27 +284,29 @@ namespace MyMvcProject.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddDesignation(string designationName)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AddDesignation(string newDesignation)
         {
-            if (!string.IsNullOrWhiteSpace(designationName))
+            if (!string.IsNullOrWhiteSpace(newDesignation))
             {
-                bool exists = await _context.Designations.AnyAsync(d => d.Name == designationName);
+                newDesignation = newDesignation.Trim();
+                bool exists = await _context.Designations.AnyAsync(d => d.Name == newDesignation);
                 if (!exists)
                 {
-                    _context.Designations.Add(new Designation { Name = designationName });
+                    _context.Designations.Add(new Designation { Name = newDesignation });
                     await _context.SaveChangesAsync();
-                    TempData["SuccessMessage"] = "Naya designation kamyabi se add ho gaya hai!";
+                    TempData["SuccessMessage"] = $"Designation '{newDesignation}' added successfully!";
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = "Ye designation pehle se mojood hai!";
+                    TempData["ErrorMessage"] = "This designation already exists in the system!";
                 }
             }
             return RedirectToAction(nameof(ManageDesignations));
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteDesignation(int id)
         {
             var designation = await _context.Designations.FindAsync(id);
@@ -228,7 +314,7 @@ namespace MyMvcProject.Controllers
             {
                 _context.Designations.Remove(designation);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = "Designation kamyabi se delete ho gaya!";
+                TempData["SuccessMessage"] = "Designation deleted successfully!";
             }
             return RedirectToAction(nameof(ManageDesignations));
         }

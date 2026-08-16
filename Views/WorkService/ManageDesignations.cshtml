@@ -41,7 +41,8 @@
             <!-- AddDesignation action ko data post karne ke liye form -->
             <form asp-action="AddDesignation" method="post" class="d-flex gap-2">
                 @Html.AntiForgeryToken()
-                <input type="text" name="designationName" class="form-control" placeholder="Enter designation name (e.g. Supervisor)..." required />
+                <!-- 🔥 FIX: name="designationName" ko change kar ke name="newDesignation" kiya gaya hai 🔥 -->
+                <input type="text" name="newDesignation" class="form-control" placeholder="Enter designation name (e.g. Supervisor)..." required />
                 <button type="submit" class="btn btn-primary px-4 fw-bold">Add</button>
             </form>
         </div>

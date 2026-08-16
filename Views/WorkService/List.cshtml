@@ -15,27 +15,43 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4 rounded-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Error!</strong> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 
-    <!-- Header Section with Total Count Badge, Search Box & Manage Button -->
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <div>
             <h2>Work & Services Forms Database</h2>
             <p class="text-muted mb-0">Total Submitted Records: <span class="badge bg-primary fs-6 px-3 py-1 rounded-pill">@totalForms</span></p>
         </div>
 
-        <!-- Client-Side Live Search Input (Sirf Ref No, Recorded By, aur Name Tasked ke liye) -->
         <div class="input-group" style="max-width: 350px;">
             <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
             <input type="text" id="searchInput" class="form-control border-start-0 ps-0 shadow-none" placeholder="Search by Ref No, Recorded By, Name Tasked..." />
         </div>
 
         <div class="d-flex gap-2">
-            <a asp-action="ManageDesignations" class="btn btn-warning px-3 py-2 fw-bold shadow-sm rounded-pill text-dark">
-                <i class="bi bi-gear-fill me-1"></i> Manage Designations
-            </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <!-- 🔥 NEW MANAGE USERS BUTTON FOR ADMIN 🔥 -->
+                <a asp-controller="Account" asp-action="UsersList" class="btn btn-primary px-3 py-2 fw-bold shadow-sm rounded-pill text-white">
+                    <i class="bi bi-people-fill me-1"></i> Manage Users
+                </a>
+
+                <a asp-action="ManageDesignations" class="btn btn-warning px-3 py-2 fw-bold shadow-sm rounded-pill text-dark">
+                    <i class="bi bi-gear-fill me-1"></i> Manage Designations
+                </a>
+            }
+            
             <a asp-action="Create" class="btn btn-success px-4 py-2 fw-bold shadow-sm rounded-pill">
                 <i class="bi bi-plus-lg me-1"></i> Add New Record
             </a>
+            
         </div>
     </div>
 
@@ -60,10 +76,10 @@
                             <th>Tech Sanction Dir(W&S)</th>
                             <th>Exec Officer Incharge</th>
                             <th>Exec Officer Desig.</th>
-                            <th>Deployed Staff</th>
-                            <th>Deployed Staff Desig.</th>
+                            <th class="text-center">Team Size</th>
                             <th>Recoupment Dir(W&S)</th>
                             <th>Submitted At</th>
+                            <th>Profile Image</th>
                             <th class="text-center bg-dark text-white" style="position: sticky; right: 0; z-index: 2;">Actions</th>
                         </tr>
                     </thead>
@@ -78,12 +94,9 @@
                         {
                             <tr>
                                 <td class="align-middle">@item.Id</td>
-                                <!-- Ref No column with search class -->
                                 <td class="align-middle fw-bold search-ref">@item.RefNo</td>
-                                <!-- Recorded By column with search class -->
                                 <td class="align-middle search-recorded">@item.RecordedBy</td>
                                 <td class="align-middle">@item.OfficerIncharge</td>
-                                <!-- Name Tasked column with search class -->
                                 <td class="align-middle search-tasked">@item.NameTasked</td>
                                 <td class="align-middle text-info fw-bold">@item.Designation</td>
                                 <td class="align-middle text-success fw-bold">@item.EstimatedCost</td>
@@ -104,21 +117,36 @@
                                 <td class="align-middle">@item.TechnicalSanctionDir</td>
                                 <td class="align-middle">@item.ExecutionOfficerIncharge</td>
                                 <td class="align-middle">@item.ExecutionOfficerDesignation</td>
-                                <td class="align-middle">@item.DeployedStaff</td>
-                                <td class="align-middle">@item.DeployedStaffDesignation</td>
+                                <td class="align-middle text-center fw-bold">
+                                    <span class="badge bg-info text-dark rounded-pill">
+                                        @(item.DeployedStaffMembers != null ? item.DeployedStaffMembers.Count : 0) Members
+                                    </span>
+                                </td>
                                 <td class="align-middle">@item.RecoupmentDirWS</td>
                                 <td class="align-middle">@item.SubmittedAt.ToString("dd-MMM-yyyy")</td>
-                                
+                                <td class="align-middle text-center">
+                                    @if (!string.IsNullOrEmpty(item.ProfilePicPath))
+                                    {
+                                        <img src="@item.ProfilePicPath" width="70" height="70" style="object-fit:cover; border-radius: 5px;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No Image</span>
+                                    }
+                                </td>
                                 <td class="align-middle text-center bg-light" style="position: sticky; right: 0; box-shadow: -2px 0 5px rgba(0,0,0,0.1);">
                                     <div class="d-flex justify-content-center gap-2">
-                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
-                                            Edit
-                                        </a>
-                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this record?');">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                Delete
-                                            </button>
-                                        </form>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        
+                                        <!-- Sirf Admin ko Delete nazar aayega -->
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this record?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </form>
+                                        }
+
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">View</a>
                                     </div>
                                 </td>
                             </tr>
@@ -132,23 +160,14 @@
 
 @section Scripts {
     <script>
-        // Client-side live search function targeting only specific columns (RefNo, RecordedBy, NameTasked)
         $(document).ready(function () {
             $("#searchInput").on("keyup", function () {
-                var value = $(this).val().toLowerCase(); // User ka likha hua text lowercase mein convert karna
-
+                var value = $(this).val().toLowerCase();
                 $("#formsTable tbody tr").filter(function () {
-                    // Sirf in teen columns ka text uthayega jo humne define kiye hain
                     var refNo = $(this).find(".search-ref").text().toLowerCase();
                     var recordedBy = $(this).find(".search-recorded").text().toLowerCase();
                     var nameTasked = $(this).find(".search-tasked").text().toLowerCase();
-
-                    // Check karega ke user ka query in mein se kisi ek mein match hota hai ya nahi
-                    var isMatch = refNo.indexOf(value) > -1 || 
-                                  recordedBy.indexOf(value) > -1 || 
-                                  nameTasked.indexOf(value) > -1;
-
-                    // Match hone par row show hogi, warna hide ho jayegi
+                    var isMatch = refNo.indexOf(value) > -1 || recordedBy.indexOf(value) > -1 || nameTasked.indexOf(value) > -1;
                     $(this).toggle(isMatch);
                 });
             });

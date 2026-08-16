@@ -1,13 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MyMvcProject.Models
 {
     public class WorkServiceFormViewModel
     {
-        // Sab se pehle hamesha Primary Key (Id) aani chahiye
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Reference Number is required.")]
@@ -29,8 +29,8 @@ namespace MyMvcProject.Models
         [Required(ErrorMessage = "Designation is required.")]
         public string? Designation { get; set; }
 
-        // Database se match karne ke liye decimal? use kiya gaya hai
-        [Required(ErrorMessage = "Estimated Cost is required.")]
+        // 🔥 Yahan fix add kiya gaya hai taake SQL database ko format samajh aa jaye 🔥
+        [Column(TypeName = "decimal(18,2)")]
         public decimal? EstimatedCost { get; set; }
 
         [Required(ErrorMessage = "Details attached at is required.")]
@@ -60,30 +60,21 @@ namespace MyMvcProject.Models
         [Required(ErrorMessage = "Execution Officer Designation is required.")]
         public string? ExecutionOfficerDesignation { get; set; }
 
-        [Required(ErrorMessage = "Deployed Staff name is required.")]
-        [RegularExpression(@"^[a-zA-Z\s\.]+$", ErrorMessage = "Numbers are not allowed. Please use letters only.")]
-        public string? DeployedStaff { get; set; }
-
-        [Required(ErrorMessage = "Deployed Staff Designation is required.")]
-        public string? DeployedStaffDesignation { get; set; }
-
         [Required(ErrorMessage = "Recoupment Dir(W&S) is required.")]
         [RegularExpression(@"^[a-zA-Z\s\.]+$", ErrorMessage = "Numbers are not allowed. Please use letters only.")]
         public string? RecoupmentDirWS { get; set; }
 
-        // ==========================================
-        // IMAGE UPLOAD FIELDS (Aakhir mein)
-        // ==========================================
-        
-        // Ye field database mein tasveer ka link (path) save karegi
-        public string? ImagePath { get; set; }
-
-        // Ye field form se tasveer uthayegi magar database mein save nahi hogi
-        [NotMapped]
-        public IFormFile? ImageFile { get; set; }
-
-        // ==========================================
-
         public DateTime SubmittedAt { get; set; } = DateTime.Now;
+
+        public string? ProfilePicPath { get; set; }
+
+        [NotMapped]
+        public IFormFile? ProfileImage { get; set; }
+
+        // 🔥 NAYA: Form kisne banaya hai, uska record rakhne ke liye 🔥
+        public string? CreatorUsername { get; set; }
+
+        // One-to-Many Relation for Team Members
+        public ICollection<DeployedStaffMember> DeployedStaffMembers { get; set; } = new List<DeployedStaffMember>();
     }
 }

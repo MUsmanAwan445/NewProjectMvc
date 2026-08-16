@@ -1,0 +1,152 @@
+@model MyMvcProject.Models.WorkServiceFormViewModel
+
+@{
+    ViewData["Title"] = "Form Details";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <div>
+                    <h2 class="fw-bold text-dark mb-1"><i class="bi bi-file-earmark-text-fill text-primary me-2"></i>Form Details</h2>
+                    <p class="text-muted mb-0">Viewing complete official record for Reference No: <span class="fw-bold text-primary">@Model.RefNo</span></p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-action="List" class="btn btn-outline-secondary px-4 py-2 shadow-sm rounded-pill fw-semibold">
+                        <i class="bi bi-arrow-left me-1"></i> Back to List
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4 py-2 shadow-sm rounded-pill fw-semibold">
+                        <i class="bi bi-pencil-fill me-1"></i> Edit Record
+                    </a>
+                </div>
+            </div>
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-body p-4 p-md-5 bg-white">
+                    
+                    @if (!string.IsNullOrEmpty(Model.ProfilePicPath))
+                    {
+                        <div class="text-center mb-5 pb-3 border-bottom">
+                            <div class="position-relative d-inline-block shadow-sm rounded-circle p-1 bg-white border">
+                                <img src="@Model.ProfilePicPath" alt="Profile Image" class="rounded-circle" width="130" height="130" style="object-fit:cover;" />
+                            </div>
+                            <div class="text-muted small mt-2 font-monospace">Attached Evidence / Profile View</div>
+                        </div>
+                    }
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100 border border-light shadow-sm">
+                                <h5 class="text-primary fw-bold border-bottom pb-2 mb-3 d-flex align-items-center">
+                                    <i class="bi bi-info-circle-fill me-2"></i>General Information
+                                </h5>
+                                
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-hash text-muted me-1"></i> ID:</strong> <span class="text-dark">@Model.Id</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-bookmark text-muted me-1"></i> Reference No:</strong> <span class="text-dark">@Model.RefNo</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-person-badge text-muted me-1"></i> Recorded By:</strong> <span class="text-dark">@Model.RecordedBy</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-person-check text-muted me-1"></i> Officer Incharge:</strong> <span class="text-dark">@Model.OfficerIncharge</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-briefcase text-muted me-1"></i> Name Tasked:</strong> <span class="text-dark">@Model.NameTasked</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-award text-muted me-1"></i> Designation:</strong> <span class="text-info fw-bold">@Model.Designation</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-cash-stack text-muted me-1"></i> Estimated Cost:</strong> <span class="text-success fw-bold">Rs. @Model.EstimatedCost</span></p>
+                                <p class="mb-0 text-secondary"><strong><i class="bi bi-file-earmark-medical text-muted me-1"></i> Details Attached:</strong> <span class="text-dark">@Model.DetailsAttachedAt</span></p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100 border border-light shadow-sm">
+                                <h5 class="text-primary fw-bold border-bottom pb-2 mb-3 d-flex align-items-center">
+                                    <i class="bi bi-shield-check-fill me-2"></i>Verification & Sanction
+                                </h5>
+                                
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-person-check-fill text-muted me-1"></i> Verified By:</strong> <span class="text-dark">@Model.VerifiedByOfficer</span></p>
+                                <p class="mb-2 text-secondary">
+                                    <strong><i class="bi bi-box-seam text-muted me-1"></i> Store Status:</strong> 
+                                    @if(Model.StoreStatus == "Available")
+                                    {
+                                        <span class="badge bg-success px-2 py-1">@Model.StoreStatus</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger px-2 py-1">@Model.StoreStatus</span>
+                                    }
+                                </p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-chat-square-text text-muted me-1"></i> Recommendation:</strong> <span class="text-dark">@Model.Recommendation</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-currency-exchange text-muted me-1"></i> Sanction Type:</strong> <span class="text-primary fw-bold">@Model.SanctionType</span></p>
+                                <p class="mb-0 text-secondary"><strong><i class="bi bi-building-gear text-muted me-1"></i> Tech Sanction Dir:</strong> <span class="text-dark">@Model.TechnicalSanctionDir</span></p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100 border border-light shadow-sm">
+                                <h5 class="text-primary fw-bold border-bottom pb-2 mb-3 d-flex align-items-center">
+                                    <i class="bi bi-tools me-2"></i>Execution Details
+                                </h5>
+                                
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-person-fill-gear text-muted me-1"></i> Exec Officer Incharge:</strong> <span class="text-dark">@Model.ExecutionOfficerIncharge</span></p>
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-patch-check text-muted me-1"></i> Designation:</strong> <span class="text-dark">@Model.ExecutionOfficerDesignation</span></p>
+                                <p class="mb-0 text-secondary"><strong><i class="bi bi-arrow-repeat text-muted me-1"></i> Recoupment Dir (W&S):</strong> <span class="text-dark">@Model.RecoupmentDirWS</span></p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100 border border-light shadow-sm">
+                                <h5 class="text-primary fw-bold border-bottom pb-2 mb-3 d-flex align-items-center">
+                                    <i class="bi bi-calendar-check-fill me-2"></i>Submission Record
+                                </h5>
+                                
+                                <p class="mb-2 text-secondary"><strong><i class="bi bi-calendar-event text-muted me-1"></i> Submitted At:</strong> <span class="text-dark">@Model.SubmittedAt.ToString("dd-MMM-yyyy")</span></p>
+                                <p class="mb-0 text-secondary"><strong><i class="bi bi-clock-history text-muted me-1"></i> System Timestamp:</strong> <span class="text-dark">@Model.SubmittedAt.ToString("hh:mm tt")</span></p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <div class="p-4 bg-light rounded-4 border border-light shadow-sm">
+                                <h5 class="text-primary fw-bold border-bottom pb-2 mb-3 d-flex align-items-center justify-content-between">
+                                    <span><i class="bi bi-people-fill me-2"></i>Deployed Staff (Team Members)</span>
+                                    <span class="badge bg-dark rounded-pill fs-6">@(Model.DeployedStaffMembers != null ? Model.DeployedStaffMembers.Count : 0) Assigned</span>
+                                </h5>
+                                
+                                @if (Model.DeployedStaffMembers != null && Model.DeployedStaffMembers.Any())
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-hover table-bordered bg-white mb-0 align-middle">
+                                            <thead class="table-dark text-center">
+                                                <tr>
+                                                    <th style="width: 60px;">#</th>
+                                                    <th>Staff Member Name</th>
+                                                    <th>Designation / Role</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{ int counter = 1; }
+                                                @foreach (var staff in Model.DeployedStaffMembers)
+                                                {
+                                                    <tr>
+                                                        <td class="text-center fw-bold text-muted">@counter</td>
+                                                        <td class="fw-semibold text-dark"><i class="bi bi-person-fill text-primary me-2"></i>@staff.StaffName</td>
+                                                        <td><span class="badge bg-light text-dark border px-2 py-1">@staff.StaffDesignation</span></td>
+                                                    </tr>
+                                                    counter++;
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-center py-3 text-muted fst-italic">
+                                        <i class="bi bi-exclamation-circle me-1"></i> No staff members were deployed for this specific task.
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

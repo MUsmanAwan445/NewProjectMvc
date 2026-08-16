@@ -9,8 +9,8 @@
       "MyMvcProject/1.0.0": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "10.0.10",
-          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
-          "Microsoft.EntityFrameworkCore.Tools": "10.0.10"
+          "Microsoft.EntityFrameworkCore.Design": "10.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10"
         },
         "runtime": {
           "MyMvcProject.dll": {}
@@ -499,11 +499,6 @@
           }
         }
       },
-      "Microsoft.EntityFrameworkCore.Tools/10.0.10": {
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore.Design": "10.0.10"
-        }
-      },
       "Microsoft.Extensions.DependencyModel/10.0.10": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyModel.dll": {
@@ -885,13 +880,6 @@
       "sha512": "sha512-xwAOvQ1WCfWyA4sRkoYVHyTm8UJ7NDYpRo++2oWuXGQ9g60Z1yepaQBmoPDT2nX24q4ISWnktAW9zARFTiSVvg==",
       "path": "microsoft.entityframeworkcore.sqlserver/10.0.10",
       "hashPath": "microsoft.entityframeworkcore.sqlserver.10.0.10.nupkg.sha512"
-    },
-    "Microsoft.EntityFrameworkCore.Tools/10.0.10": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-oFNTteHcfnftdV9a+4Psed+HV95YKnNrPF8F2+nHtvdOVDfdcbNqKE7xYutOquo1cuBAs84Lq5Boh49ANnF4zQ==",
-      "path": "microsoft.entityframeworkcore.tools/10.0.10",
-      "hashPath": "microsoft.entityframeworkcore.tools.10.0.10.nupkg.sha512"
     },
     "Microsoft.Extensions.DependencyModel/10.0.10": {
       "type": "package",

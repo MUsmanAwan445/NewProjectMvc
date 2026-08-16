@@ -1,0 +1,44 @@
+@model MyMvcProject.Models.AppUser
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0" style="max-width: 500px; margin: auto;">
+        <div class="card-header text-white" style="background-color: #24426b;">
+            <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i> Edit User Account</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="EditUser" method="post">
+                <input type="hidden" asp-for="Id" />
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <input asp-for="FullName" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Username</label>
+                    <input asp-for="Username" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Password</label>
+                    <input asp-for="Password" class="form-control" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Account Role</label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="User">Standard User</option>
+                        <option value="Admin">Administrator</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 fw-bold mb-2 shadow-sm">Save Changes</button>
+                <a asp-action="UsersList" class="btn btn-outline-secondary w-100 fw-bold">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+@model MyMvcProject.Models.AppUser
+
+@{
+    ViewData["Title"] = "View User Details";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0" style="max-width: 600px; margin: auto;">
+        <div class="card-header text-white" style="background-color: #24426b;">
+            <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i> User Details</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered mt-3">
+                <tr>
+                    <th width="30%" class="bg-light">Full Name</th>
+                    <td class="fw-bold">@Model.FullName</td>
+                </tr>
+                <tr>
+                    <th class="bg-light">Username</th>
+                    <td>@Model.Username</td>
+                </tr>
+                <tr>
+                    <th class="bg-light">Password</th>
+                    <td class="text-muted">@Model.Password <small class="text-danger">(Visible to Admin only)</small></td>
+                </tr>
+                <tr>
+                    <th class="bg-light">Role</th>
+                    <td>
+                        @if (Model.Role == "Admin")
+                        {
+                            <span class="badge bg-danger">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">User</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="card-footer text-end bg-white py-3">
+            <a asp-action="EditUser" asp-route-id="@Model.Id" class="btn btn-warning fw-bold shadow-sm"><i class="bi bi-pencil-square me-1"></i> Edit User</a>
+            <a asp-action="UsersList" class="btn btn-secondary fw-bold shadow-sm"><i class="bi bi-arrow-left me-1"></i> Back to List</a>
+        </div>
+    </div>
+</div>

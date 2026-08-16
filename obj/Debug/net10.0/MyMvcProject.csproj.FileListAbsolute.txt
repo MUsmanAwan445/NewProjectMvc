@@ -203,6 +203,16 @@ C:\Users\Friends\Downloads\MyMvcProject\MyMvcProject\obj\Debug\net10.0\MyMvcProj
 C:\Users\Friends\Downloads\MyMvcProject\MyMvcProject\obj\Debug\net10.0\MyMvcProject.dll
 C:\Users\Friends\Downloads\MyMvcProject\MyMvcProject\obj\Debug\net10.0\refint\MyMvcProject.dll
 C:\Users\Friends\Downloads\MyMvcProject\MyMvcProject\obj\Debug\net10.0\MyMvcProject.pdb
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.csproj.AssemblyReference.cache
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.AssemblyInfoInputs.cache
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.AssemblyInfo.cs
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.csproj.CoreCompileInputs.cache
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.RazorAssemblyInfo.cache
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.RazorAssemblyInfo.cs
+C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.sourcelink.json
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\appsettings.json
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\MyMvcProject.staticwebassets.runtime.json
@@ -337,15 +347,6 @@ C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\runtimes\win\lib\net9.
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\Friends\Downloads\MyMvcProject\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.csproj.AssemblyReference.cache
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.AssemblyInfoInputs.cache
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.AssemblyInfo.cs
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.csproj.CoreCompileInputs.cache
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.RazorAssemblyInfo.cache
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.RazorAssemblyInfo.cs
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -427,4 +428,3 @@ C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\refint\MyMvcProject.dl
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.pdb
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.genruntimeconfig.cache
 C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\ref\MyMvcProject.dll
-C:\Users\Friends\Downloads\MyMvcProject\obj\Debug\net10.0\MyMvcProject.sourcelink.json

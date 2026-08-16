@@ -1,0 +1,33 @@
+@model MyMvcProject.Models.AppUser
+
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<div class="container mt-5">
+    <div class="card border-danger shadow-sm" style="max-width: 500px; margin: auto;">
+        <div class="card-header bg-danger text-white text-center py-3">
+            <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+            <h4 class="mb-0 mt-2">Confirm Deletion</h4>
+        </div>
+        <div class="card-body text-center p-4">
+            <h5 class="text-danger mb-3 fw-bold">Are you sure you want to delete this user?</h5>
+            
+            <div class="bg-light p-3 rounded text-start mb-3 border">
+                <p class="mb-1"><strong>Name:</strong> @Model.FullName</p>
+                <p class="mb-1"><strong>Username:</strong> @Model.Username</p>
+                <p class="mb-0"><strong>Role:</strong> @Model.Role</p>
+            </div>
+            
+            <div class="alert alert-warning border-warning">
+                <strong>Warning!</strong> This action cannot be undone. The account will be permanently removed from the system.
+            </div>
+
+            <form asp-action="DeleteUser" method="post" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger px-4 fw-bold me-2 shadow-sm">Yes, Delete Account</button>
+                <a asp-action="UsersList" class="btn btn-secondary px-4 fw-bold shadow-sm">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

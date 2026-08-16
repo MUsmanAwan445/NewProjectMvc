@@ -1,0 +1,185 @@
+@{
+    ViewData["Title"] = "Login - NECOP Portal";
+    Layout = null; 
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <!-- Updated FontAwesome for Perfect Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
+    <style>
+        body {
+            background-color: #24426b; /* Professional Dark Blue Background matching Signup */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        .auth-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 420px;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-icon {
+            font-size: 50px;
+            color: #0d6efd; /* Blue color for Login theme */
+            margin-bottom: 12px;
+        }
+        .auth-title {
+            font-weight: 800;
+            color: #1a365d;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 24px;
+        }
+        .auth-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        /* Input Field Styling Matching Signup */
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+        .input-group {
+            margin-bottom: 22px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        .input-group:focus-within {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        .input-group-text {
+            background-color: #f8f9fa; /* Light gray background */
+            border: none;
+            color: #6c757d;
+            padding-left: 20px;
+            padding-right: 15px;
+        }
+        .input-group:focus-within .input-group-text {
+            color: #0d6efd; /* Icon turns blue on focus */
+        }
+        .form-control {
+            border: none;
+            padding: 12px 15px 12px 0;
+            background-color: #f8f9fa; /* Matches the icon background */
+            color: #495057;
+        }
+        .form-control:focus {
+            background-color: #f8f9fa;
+            box-shadow: none;
+            outline: none;
+        }
+
+        /* Button Styling */
+        .btn-auth {
+            border-radius: 30px;
+            font-weight: 700;
+            padding: 12px;
+            letter-spacing: 1px;
+            background-color: #0d6efd;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-auth:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+        }
+
+        /* Footer Links */
+        .auth-links {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+        .auth-links a {
+            color: #0d6efd;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+            color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-header">
+            <!-- Fixed the broken icon. Using a professional user-shield icon -->
+            <i class="fa-solid fa-user-shield auth-icon"></i>
+            <h3 class="auth-title">NECOP PORTAL</h3>
+            <p class="auth-subtitle">Sign In to Your Account</p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success py-2 text-center fw-semibold" style="border-radius: 10px; font-size: 14px;" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 text-center fw-semibold" style="border-radius: 10px; font-size: 14px;" role="alert">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+            <div>
+                <label class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Enter username" required autofocus autocomplete="off" />
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-key"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-auth mt-2">
+                <i class="fa-solid fa-circle-check me-2"></i> LOG IN
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <span class="text-muted">Don't have an account? </span><br/>
+            <a asp-controller="Account" asp-action="Signup">Create New Account</a>
+        </div>
+    </div>
+</body>
+</html>
