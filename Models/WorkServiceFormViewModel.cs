@@ -1,10 +1,13 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
 
 namespace MyMvcProject.Models
 {
     public class WorkServiceFormViewModel
     {
+        // Sab se pehle hamesha Primary Key (Id) aani chahiye
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Reference Number is required.")]
@@ -26,7 +29,7 @@ namespace MyMvcProject.Models
         [Required(ErrorMessage = "Designation is required.")]
         public string? Designation { get; set; }
 
-        // 🔥 Yahan string ko wapis decimal? kar diya hai taake Database se match ho aur List page crash na ho 🔥
+        // Database se match karne ke liye decimal? use kiya gaya hai
         [Required(ErrorMessage = "Estimated Cost is required.")]
         public decimal? EstimatedCost { get; set; }
 
@@ -67,6 +70,19 @@ namespace MyMvcProject.Models
         [Required(ErrorMessage = "Recoupment Dir(W&S) is required.")]
         [RegularExpression(@"^[a-zA-Z\s\.]+$", ErrorMessage = "Numbers are not allowed. Please use letters only.")]
         public string? RecoupmentDirWS { get; set; }
+
+        // ==========================================
+        // IMAGE UPLOAD FIELDS (Aakhir mein)
+        // ==========================================
+        
+        // Ye field database mein tasveer ka link (path) save karegi
+        public string? ImagePath { get; set; }
+
+        // Ye field form se tasveer uthayegi magar database mein save nahi hogi
+        [NotMapped]
+        public IFormFile? ImageFile { get; set; }
+
+        // ==========================================
 
         public DateTime SubmittedAt { get; set; } = DateTime.Now;
     }

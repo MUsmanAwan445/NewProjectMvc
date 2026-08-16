@@ -3,16 +3,22 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MyMvcProject.Models;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Hosting; // Image upload path handling ke liye
+using System.IO; // File operations ke liye
+using System;
 
 namespace MyMvcProject.Controllers
 {
     public class WorkServiceController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _webHostEnvironment; // Web environment access karne ke liye
 
-        public WorkServiceController(ApplicationDbContext context)
+        // Constructor mein IWebHostEnvironment inject kiya hai
+        public WorkServiceController(ApplicationDbContext context, IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         // ==========================================
@@ -20,7 +26,6 @@ namespace MyMvcProject.Controllers
         // ==========================================
         public async Task<IActionResult> List()
         {
-            // EnsureCreated() database ko khud bana dega agar mojood nahi hai (Bina Migration ke)
             _context.Database.EnsureCreated();
             var records = await _context.WorkServiceForms.ToListAsync();
             return View(records);
@@ -33,7 +38,6 @@ namespace MyMvcProject.Controllers
         public async Task<IActionResult> Create()
         {
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name");
-            // Empty model pass karna zaroori hai taake hidden Id field mein "0" render ho aur error na aaye
             return View(new WorkServiceFormViewModel());
         }
 
@@ -44,22 +48,40 @@ namespace MyMvcProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(WorkServiceFormViewModel model)
         {
-            // 🔥 YAHAN WOH FIX HAI JO ERROR KO KHATAM KAREGA 🔥
-            // Agar "The value '' is invalid" wala error aaye to usay forcefully remove kar rahay hain
             ModelState.Remove("Id"); 
             ModelState.Remove("EstimatedCost"); 
 
             if (ModelState.IsValid)
             {
-                _context.Database.EnsureCreated(); // Migration ke baghair table create karne ke liye
-                
+                _context.Database.EnsureCreated(); 
+
+                // 🔥 IMAGE UPLOAD LOGIC 🔥
+                if (model.ImageFile != null)
+                {
+                    string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+                    
+                    if (!Directory.Exists(uploadsFolder))
+                    {
+                        Directory.CreateDirectory(uploadsFolder);
+                    }
+
+                    string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ImageFile.FileName;
+                    string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    using (var fileStream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await model.ImageFile.CopyToAsync(fileStream);
+                    }
+
+                    model.ImagePath = "/uploads/" + uniqueFileName;
+                }
+
                 _context.WorkServiceForms.Add(model);
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = "Form ka data kamyabi se save ho gaya hai!";
+                TempData["SuccessMessage"] = "Form aur image kamyabi se save ho gaye hai!";
                 return RedirectToAction(nameof(List));
             }
 
-            // Agar phir bhi koi error bacha ho to dropdown reload karo aur form wapis dikhao
             ViewBag.Designations = new SelectList(await _context.Designations.ToListAsync(), "Name", "Name", model.Designation);
             return View(model);
         }
@@ -92,7 +114,6 @@ namespace MyMvcProject.Controllers
                 return NotFound();
             }
 
-            // 🔥 EDIT MODE MEIN BHI INVALID ERROR KO KHATAM KARNE KA FIX 🔥
             ModelState.Remove("Id");
             ModelState.Remove("EstimatedCost");
 
@@ -100,6 +121,26 @@ namespace MyMvcProject.Controllers
             {
                 try
                 {
+                    // 🔥 EDIT MODE MEIN IMAGE UPDATE LOGIC 🔥
+                    if (model.ImageFile != null)
+                    {
+                        string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+                        if (!Directory.Exists(uploadsFolder))
+                        {
+                            Directory.CreateDirectory(uploadsFolder);
+                        }
+
+                        string uniqueFileName = Guid.NewGuid().ToString() + "_" + model.ImageFile.FileName;
+                        string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                        using (var fileStream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await model.ImageFile.CopyToAsync(fileStream);
+                        }
+
+                        model.ImagePath = "/uploads/" + uniqueFileName;
+                    }
+
                     _context.Update(model);
                     await _context.SaveChangesAsync();
                     TempData["SuccessMessage"] = "Record kamyabi se update ho gaya hai!";
@@ -131,6 +172,16 @@ namespace MyMvcProject.Controllers
             var record = await _context.WorkServiceForms.FindAsync(id);
             if (record != null)
             {
+                // Optionally: File delete karne ki logic bhi yahan add kar sakte hain
+                if (!string.IsNullOrEmpty(record.ImagePath))
+                {
+                    string existingFilePath = Path.Combine(_webHostEnvironment.WebRootPath, record.ImagePath.TrimStart('/'));
+                    if (System.IO.File.Exists(existingFilePath))
+                    {
+                        System.IO.File.Delete(existingFilePath);
+                    }
+                }
+
                 _context.WorkServiceForms.Remove(record);
                 await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "Record kamyabi se delete ho gaya!";

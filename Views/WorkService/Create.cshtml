@@ -132,9 +132,13 @@
         </div>
 
         <div class="card-body p-4 p-md-5">
-            <form asp-controller="WorkService" asp-action="@actionToCall" method="post">
+            <!-- 🔥 YAHAN enctype="multipart/form-data" ADD KIYA HAI TAQAY PICTURE UPLOAD HO SAKAY 🔥 -->
+            <form asp-controller="WorkService" asp-action="@actionToCall" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
+                
+                <!-- Hidden fields zaroori hain taake update ke waqt purana data miss na ho -->
                 <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImagePath" /> 
 
                 <!-- Reference Number Section -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-light rounded shadow-sm border">
@@ -195,7 +199,6 @@
                 </div>
 
                 <div class="row g-4 mb-4">
-                    <!-- Estimated Cost Input (type="text" kar diya hai taake invalid value ka error na aaye) -->
                     <div class="col-md-6">
                         <div class="d-flex align-items-end">
                             <label class="me-3 form-label-custom">Estimated Cost (Rs):</label>
@@ -211,6 +214,24 @@
                         </div>
                         <span asp-validation-for="DetailsAttachedAt" class="text-danger validation-text"></span>
                     </div>
+                </div>
+
+                <!-- 🔥 IMAGE UPLOAD SECTION 🔥 -->
+                <div class="highlight-box mt-4 mb-4" style="background-color: #f1f8ff; border-left-color: #0d6efd;">
+                    <label class="form-label-custom mb-3 d-block text-dark">
+                        <i class="bi bi-image me-2 text-primary"></i>Upload Reference Picture (Optional):
+                    </label>
+                    
+                    <input asp-for="ImageFile" type="file" class="form-control paper-input" accept="image/*" />
+                    
+                    <!-- Agar edit mode mein tasveer pehle se mojud ho, to preview dikhaye -->
+                    @if (!string.IsNullOrEmpty(Model?.ImagePath))
+                    {
+                        <div class="mt-3 p-2 border rounded bg-white" style="display: inline-block;">
+                            <p class="text-muted small mb-1 fw-bold">Current Uploaded Image:</p>
+                            <img src="@Model.ImagePath" alt="Uploaded Reference" style="max-height: 180px; max-width: 100%; border-radius: 8px;" class="shadow-sm border" />
+                        </div>
+                    }
                 </div>
 
                 <div class="mb-4">
